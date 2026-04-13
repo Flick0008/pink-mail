@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hello Kitty Letter</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      transition: background 0.8s ease;
+    }
+
+    body.pink {
+      background: #ffadc6;
+    }
+
+    .card {
+      width: 380px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      transition: all 0.8s ease;
+    }
+
+    body.pink .card {
+      background: #fff;
+      box-shadow: 0 10px 60px rgba(255,105,180,0.4);
+    }
+
+    .kitty {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+    }
+
+    .kitty svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      color: #e91e63;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .letter {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.8;
+      padding: 10px 20px;
+    }
+
+    .hearts {
+      margin-top: 20px;
+      font-size: 1.5rem;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    body.pink .sparkle {
+      opacity: 1;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    .sparkle:nth-child(1) { top: -10px; left: 20px; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 20px; right: -10px; animation-delay: 0.5s; }
+    .sparkle:nth-child(3) { bottom: 20px; left: -10px; animation-delay: 1s; }
+    .sparkle:nth-child(4) { bottom: -10px; right: 20px; animation-delay: 1.5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(180deg); }
+    }
+
+    .bow {
+      position: absolute;
+      top: -15px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+    }
+
+    body.pink .card {
+      transform: scale(1.05);
+    }
+
+    .click-hint {
+      margin-top: 25px;
+      font-size: 0.9rem;
+      color: #bbb;
+      transition: color 0.5s;
+    }
+
+    body.pink .click-hint {
+      color: #e91e63;
+    }
+  </style>
+</head>
+<body onclick="reveal()">
+  <!-- Hello Kitty SVG -->
+  <div class="kitty">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Head -->
+      <ellipse cx="100" cy="115" rx="75" ry="70" fill="#fff" stroke="#000" stroke-width="3"/>
+      <!-- Ears -->
+      <path d="M 35 80 L 20 30 L 65 65 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+      <path d="M 165 80 L 180 30 L 135 65 Z" fill="#fff" stroke="#000" stroke-width="3"/>
+      <!-- Inner ears -->
+      <path d="M 38 72 L 30 42 L 58 63 Z" fill="#ffb7c5"/>
+      <path d="M 162 72 L 170 42 L 142 63 Z" fill="#ffb7c5"/>
+      <!-- Eyes -->
+      <ellipse cx="70" cy="110" rx="8" ry="10" fill="#000"/>
+      <ellipse cx="130" cy="110" rx="8" ry="10" fill="#000"/>
+      <!-- Nose -->
+      <ellipse cx="100" cy="130" rx="6" ry="5" fill="#000"/>
+      <!-- Whiskers -->
+      <line x1="0" y1="125" x2="55" y2="130" stroke="#000" stroke-width="2"/>
+      <line x1="0" y1="140" x2="55" y2="140" stroke="#000" stroke-width="2"/>
+      <line x1="145" y1="130" x2="200" y2="125" stroke="#000" stroke-width="2"/>
+      <line x1="145" y1="140" x2="200" y2="140" stroke="#000" stroke-width="2"/>
+      <!-- Mouth -->
+      <path d="M 100 135 Q 90 150 80 145" stroke="#000" stroke-width="2" fill="none"/>
+      <path d="M 100 135 Q 110 150 120 145" stroke="#000" stroke-width="2" fill="none"/>
+      <!-- Red bow -->
+      <ellipse cx="155" cy="60" rx="18" ry="12" fill="#e91e63" stroke="#c2185b" stroke-width="2" transform="rotate(-20 155 60)"/>
+      <ellipse cx="180" cy="55" rx="18" ry="12" fill="#e91e63" stroke="#c2185b" stroke-width="2" transform="rotate(20 180 55)"/>
+      <circle cx="168" cy="58" r="7" fill="#e91e63" stroke="#c2185b" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <!-- Sparkles -->
+    <div class="sparkle">&#10022;</div>
+    <div class="sparkle">&#10022;</div>
+    <div class="sparkle">&#10022;</div>
+    <div class="sparkle">&#10022;</div>
+
+    <div class="title">Hello Kitty!</div>
+    <div class="letter">
+      Hi there! &#128151;<br><br>
+      Just wanted to say<br>
+      you're super amazing!<br><br>
+      Hope this makes you smile! &#9786;
+    </div>
+    <div class="hearts">&#10084;&#65039; &#10084;&#65039; &#10084;&#65039;</div>
+  </div>
+
+  <p class="click-hint">Click anywhere to reveal!</p>
+
+  <script>
+    function reveal() {
+      document.body.classList.add('pink');
+    }
+  </script>
+</body>
+</html>
